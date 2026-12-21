@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../services/agent_controller.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -647,9 +648,8 @@ class _HomeScreenState extends State<HomeScreen>
   Future<void> _manualCapture() async {
     final captured = await widget.controller.capturePreview();
     if (captured && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('已截取屏幕')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('已截取屏幕')));
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:google_generative_ai/google_generative_ai.dart';
 
 /// Represents a single action the AI wants to perform.
