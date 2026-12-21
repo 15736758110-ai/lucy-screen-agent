@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'ai_service.dart';
 import 'voice_service.dart';
 import 'screen_capture_service.dart';
@@ -57,8 +59,7 @@ class AgentController extends ChangeNotifier {
   final List<ConversationEntry> _conversation = [];
   List<ConversationEntry> get conversation => List.unmodifiable(_conversation);
 
-  String _statusMessage =
-      '我已能看到你的屏幕，可协助你操作应用';
+  String _statusMessage = '我已能看到你的屏幕，可协助你操作应用';
   String get statusMessage => _statusMessage;
 
   Uint8List? _lastScreenshotBytes;
@@ -242,10 +243,7 @@ class AgentController extends ChangeNotifier {
     // Request screen capture permission
     final hasScreenPermission = await _screenCapture.requestPermission();
     if (!hasScreenPermission) {
-      _addConversation(
-        '⚠️ 录屏权限被拒绝。我仍可听和说，但无法看到屏幕。',
-        false,
-      );
+      _addConversation('⚠️ 录屏权限被拒绝。我仍可听和说，但无法看到屏幕。', false);
     }
 
     // Check if accessibility service is enabled
@@ -463,8 +461,7 @@ class AgentController extends ChangeNotifier {
       }
 
       // Not done → continue the loop with a follow-up message
-      currentMessage =
-          'I have executed the actions. Here is the updated screen. Continue with the task.';
+      currentMessage = 'I have executed the actions. Here is the updated screen. Continue with the task.';
       // If screenshot capture might fail next iteration, the AI will still
       // receive the message but without an image. The retry logic in
       // _captureScreenWithRetry handles this by making multiple attempts.
@@ -481,10 +478,7 @@ class AgentController extends ChangeNotifier {
     }
 
     if (step >= _maxStepsPerCommand) {
-      _addConversation(
-        '⚠️ 已达最大步数（$_maxStepsPerCommand），停止运行。',
-        false,
-      );
+      _addConversation('⚠️ 已达最大步数（$_maxStepsPerCommand），停止运行。', false);
     }
   }
 
