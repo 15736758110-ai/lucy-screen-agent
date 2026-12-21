@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_description">Lucy uses this service to perform actions on your screen, such as tapping buttons and typing text, based on your voice commands.</string>
-    <string name="stop_notification_channel_name">Lucy Stop Controls</string>
-    <string name="stop_notification_channel_description">Swipe down and tap Stop Lucy to cancel Lucy while it is controlling other apps.</string>
-    <string name="stop_notification_title">Lucy is active</string>
-    <string name="stop_notification_text">Open notifications and tap Stop Lucy to cancel the current task.</string>
-    <string name="stop_notification_action">Stop Lucy</string>
+    <string name="accessibility_service_description">Lucy 通过该服务按你的语音指令在屏幕上执行点击、输入等操作。</string>
+    <string name="stop_notification_channel_name">Lucy 停止控制</string>
+    <string name="stop_notification_channel_description">下拉通知栏，点击「停止 Lucy」即可在其控制其他应用时取消任务。</string>
+    <string name="stop_notification_title">Lucy 正在运行</string>
+    <string name="stop_notification_text">打开通知栏，点击「停止 Lucy」取消当前任务。</string>
+    <string name="stop_notification_action">停止 Lucy</string>
 </resources>
