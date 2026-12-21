@@ -58,8 +58,8 @@ void main() {
     await tester.pumpWidget(const LucyApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Accessibility Required'), findsOneWidget);
-    expect(find.text('Open Settings'), findsOneWidget);
+    expect(find.text('需要开启无障碍'), findsOneWidget);
+    expect(find.text('打开设置'), findsOneWidget);
   });
 
   testWidgets('shows the main screen when accessibility is enabled', (
@@ -71,6 +71,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Lucy'), findsOneWidget);
-    expect(find.text('Accessibility Required'), findsNothing);
+    expect(find.text('需要开启无障碍'), findsNothing);
   });
 }
