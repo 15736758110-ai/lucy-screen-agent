@@ -125,7 +125,7 @@ class _HomeScreenState extends State<HomeScreen>
       return Scaffold(
         backgroundColor: colorScheme.surface,
         appBar: AppBar(
-          title: const Text('Access Required'),
+          title: const Text('需要权限'),
           backgroundColor: colorScheme.surface,
           elevation: 0,
         ),
@@ -142,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(height: 24),
                 Text(
-                  'Accessibility Required',
+                  '需要开启无障碍',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
@@ -152,8 +152,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'To use this app, you must enable the Lucy accessibility service.\n\n'
-                  'Go to Settings → Accessibility → Lucy → Enable',
+                  '使用本应用前，请在「设置 → 无障碍 → Lucy」中开启无障碍服务',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -166,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen>
                   onPressed: () => widget.controller.screenCapture
                       .openAccessibilitySettings(),
                   icon: const Icon(Icons.settings),
-                  label: const Text('Open Settings'),
+                  label: const Text('打开设置'),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,
@@ -215,13 +214,13 @@ class _HomeScreenState extends State<HomeScreen>
           _buildLanguageToggle(),
           IconButton(
             icon: const Icon(Icons.key),
-            tooltip: 'API Key',
+            tooltip: 'API 密钥',
             onPressed: () => _showApiKeyDialog(context),
           ),
           if (widget.controller.conversation.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.delete_outline),
-              tooltip: 'Clear conversation',
+              tooltip: '清空对话',
               onPressed: () => widget.controller.clearConversation(),
             ),
         ],
@@ -279,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen>
               onPressed: () => _showApiKeyDialog(context),
               icon: Icon(Icons.warning_amber, size: 16, color: Colors.amber),
               label: Text(
-                'Set API Key',
+                '设置 API 密钥',
                 style: TextStyle(color: Colors.amber, fontSize: 12),
               ),
             ),
@@ -365,7 +364,7 @@ class _HomeScreenState extends State<HomeScreen>
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  isUser ? 'You' : 'Lucy',
+                  isUser ? '你' : 'Lucy',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -475,7 +474,7 @@ class _HomeScreenState extends State<HomeScreen>
                     ? IconButton(
                         onPressed: _manualCapture,
                         icon: const Icon(Icons.camera_alt_outlined),
-                        tooltip: 'Capture screen now',
+                        tooltip: '立即截取屏幕',
                       )
                     : const SizedBox.shrink(),
               ),
@@ -576,7 +575,7 @@ class _HomeScreenState extends State<HomeScreen>
   Widget _buildLanguageToggle() {
     final current = widget.controller.currentLang;
     return PopupMenuButton<String>(
-      tooltip: 'Input / reply language',
+      tooltip: '输入 / 回复语言',
       initialValue: current,
       onSelected: (lang) => widget.controller.setLanguage(lang),
       itemBuilder: (_) => const [
@@ -605,12 +604,12 @@ class _HomeScreenState extends State<HomeScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Gemini API Key'),
+        title: const Text('Gemini API 密钥'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Enter your Google Gemini API key to enable real AI vision analysis.',
+              '输入 Google Gemini API 密钥，以启用真实 AI 视觉分析。',
               style: TextStyle(fontSize: 13),
             ),
             const SizedBox(height: 16),
@@ -628,7 +627,7 @@ class _HomeScreenState extends State<HomeScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: const Text('取消'),
           ),
           FilledButton(
             onPressed: () {
@@ -638,7 +637,7 @@ class _HomeScreenState extends State<HomeScreen>
               }
               Navigator.pop(ctx);
             },
-            child: const Text('Save'),
+            child: const Text('保存'),
           ),
         ],
       ),
@@ -650,7 +649,7 @@ class _HomeScreenState extends State<HomeScreen>
     if (captured && mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Screenshot captured')));
+      ).showSnackBar(const SnackBar(content: Text('已截取屏幕')));
     }
   }
 }

@@ -58,7 +58,7 @@ class AgentController extends ChangeNotifier {
   List<ConversationEntry> get conversation => List.unmodifiable(_conversation);
 
   String _statusMessage =
-      'I can see your screen and help you interact with apps';
+      '我已能看到你的屏幕，可协助你操作应用';
   String get statusMessage => _statusMessage;
 
   Uint8List? _lastScreenshotBytes;
@@ -179,7 +179,7 @@ class AgentController extends ChangeNotifier {
               'Listening retry limit reached ($_maxListenRetries). Stopping.',
             );
             _listenRetryCount = 0;
-            _statusMessage = 'Listening timed out. Tap to restart.';
+            _statusMessage = '监听超时，点按重新开始。';
             _setState(AgentState.idle);
             _isActive = false;
             notifyListeners();
@@ -225,17 +225,17 @@ class AgentController extends ChangeNotifier {
 
   Future<void> startAgent() async {
     if (!_aiService.isConfigured) {
-      _statusMessage = '⚠️ Please set your Gemini API key first';
+      _statusMessage = '⚠️ 请先填写 Gemini API 密钥';
       notifyListeners();
       return;
     }
 
     _isActive = true;
     _addConversation(
-      'Agent started. Listening for your commands. To stop Lucy while it is in another app, open notifications and tap "Stop Lucy".',
+      '已启动，正在听候你的指令。Lucy 在其他应用中运行时，打开通知栏点击「停止 Lucy」即可取消。',
       false,
     );
-    _statusMessage = 'Listening... Open notifications to stop Lucy.';
+    _statusMessage = '🎤 正在监听…打开通知栏可停止 Lucy。';
     _isAskingForFurtherHelp = false;
     notifyListeners();
 
@@ -243,7 +243,7 @@ class AgentController extends ChangeNotifier {
     final hasScreenPermission = await _screenCapture.requestPermission();
     if (!hasScreenPermission) {
       _addConversation(
-        '⚠️ Screen capture permission denied. I can still listen and talk, but cannot see the screen.',
+        '⚠️ 录屏权限被拒绝。我仍可听和说，但无法看到屏幕。',
         false,
       );
     }
@@ -252,8 +252,7 @@ class AgentController extends ChangeNotifier {
     final hasAccessibility = await _screenCapture.isAccessibilityEnabled();
     if (!hasAccessibility) {
       _addConversation(
-        '⚠️ Accessibility service not enabled. I can see the screen but cannot perform actions (tap, type, swipe). '
-        'Go to Settings → Accessibility → Lucy to enable it.',
+        '⚠️ 无障碍服务未开启。我能看到屏幕，但无法执行点击、输入、滑动等操作。请在「设置 → 无障碍 → Lucy」中开启。',
         false,
       );
     }
@@ -268,15 +267,15 @@ class AgentController extends ChangeNotifier {
     await _voiceService.stopListening();
     await _voiceService.stopSpeaking();
     _setState(AgentState.idle);
-    _statusMessage = 'I can see your screen and help you interact with apps';
-    _addConversation('Agent stopped.', false);
+    _statusMessage = '我已能看到你的屏幕，可协助你操作应用';
+    _addConversation('已停止。', false);
     notifyListeners();
   }
 
   Future<void> _startListening() async {
     if (!_isActive) return;
     _setState(AgentState.listening);
-    _statusMessage = '🎤 Listening... Open notifications to stop Lucy.';
+    _statusMessage = '🎤 正在监听…打开通知栏可停止 Lucy。';
     _currentTranscript = '';
     notifyListeners();
 
@@ -349,7 +348,7 @@ class AgentController extends ChangeNotifier {
 
       // 1. Capture screenshot (with retries for reliability after app switches)
       _setState(AgentState.capturing);
-      _statusMessage = '📸 Capturing screen... (step $step)';
+      _statusMessage = '📸 正在截取屏幕…（第 $step 步）';
       notifyListeners();
 
       final screenshotFuture = _captureScreenWithRetry();
@@ -370,7 +369,7 @@ class AgentController extends ChangeNotifier {
 
       // 2. Send to AI (with screenshot + UI tree)
       _setState(AgentState.analyzing);
-      _statusMessage = '🤖 Thinking... (step $step)';
+      _statusMessage = '🤖 思考中…（第 $step 步）';
       notifyListeners();
 
       final agentResponse = await _aiService.agentChat(
@@ -428,7 +427,7 @@ class AgentController extends ChangeNotifier {
       // 3. Execute actions
       if (agentResponse.actions.isNotEmpty) {
         _setState(AgentState.executingAction);
-        _statusMessage = '⚡ Executing actions... (step $step)';
+        _statusMessage = '⚡ 正在执行操作…（第 $step 步）';
         notifyListeners();
 
         var latestSnapshot = uiSnapshot;
@@ -443,7 +442,7 @@ class AgentController extends ChangeNotifier {
       // 4. Speak the response (only speak if done or has something to say)
       if (speakText.isNotEmpty) {
         _setState(AgentState.speaking);
-        _statusMessage = '🔊 Speaking...';
+        _statusMessage = '🔊 正在语音播报…';
         notifyListeners();
 
         final ttsText = _trimForTts(speakText);
@@ -477,13 +476,13 @@ class AgentController extends ChangeNotifier {
     // Handle cancellation
     if (_cancelRequested) {
       _cancelRequested = false;
-      _addConversation('🛑 Stopped by user.', false);
+      _addConversation('🛑 已由用户停止。', false);
       return;
     }
 
     if (step >= _maxStepsPerCommand) {
       _addConversation(
-        '⚠️ Reached maximum steps ($_maxStepsPerCommand). Stopping.',
+        '⚠️ 已达最大步数（$_maxStepsPerCommand），停止运行。',
         false,
       );
     }
@@ -728,8 +727,7 @@ class AgentController extends ChangeNotifier {
       final hasAccessibility = await _screenCapture.isAccessibilityEnabled();
       if (!hasAccessibility) {
         _addConversation(
-          '⚠️ Cannot execute "${action.type}" — accessibility service not enabled. '
-          'Please enable it in Settings → Accessibility → Lucy.',
+          '⚠️ 无法执行「${action.type}」——无障碍服务未开启。请在「设置 → 无障碍 → Lucy」中开启。',
           false,
         );
         return beforeSnapshot;
