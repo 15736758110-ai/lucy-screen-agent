@@ -461,7 +461,8 @@ class AgentController extends ChangeNotifier {
       }
 
       // Not done → continue the loop with a follow-up message
-      currentMessage = 'I have executed the actions. Here is the updated screen. Continue with the task.';
+      currentMessage =
+          'I have executed the actions. Here is the updated screen. Continue with the task.';
       // If screenshot capture might fail next iteration, the AI will still
       // receive the message but without an image. The retry logic in
       // _captureScreenWithRetry handles this by making multiple attempts.
